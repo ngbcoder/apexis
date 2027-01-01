@@ -11,6 +11,7 @@ packages/
   apexis-snapshots/          Snapper config for Btrfs snapshots
   apexis-desktop-custom/     flagship: Plasma + Apexis look-and-feel
   apexis-desktop-plasma/     alternative: stock Plasma (BreezeDark)
+  apexis-desktop-cosmic/     alternative: COSMIC (cosmic-epoch submodule)
   apexis-desktop-gnome/      alternative: GNOME (prefer-dark)
   apexis-connect/            KDE Connect fork: daemon, CLI, UI, plugins
   <pkgname>/PKGBUILD         one directory per package

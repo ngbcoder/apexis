@@ -1,0 +1,16 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-desktop-cosmic
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Apexis OS desktop (COSMIC from cosmos/cosmic-epoch)"
+arch=('any')
+url="https://github.com/pop-os/cosmic-epoch"
+license=('GPL-3.0-or-later')
+depends=('cosmic-applets' 'cosmic-comp' 'cosmic-greeter' 'cosmic-launcher'
+         'cosmic-notifications' 'cosmic-panel' 'cosmic-randr' 'cosmic-settings'
+         'cosmic-term' 'cosmic-workspaces' 'xdg-desktop-portal-cosmic')
+makedepends=()
+source=()
+package() {
+  :
+}
