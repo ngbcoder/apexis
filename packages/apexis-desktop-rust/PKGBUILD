@@ -1,0 +1,22 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-desktop-rust
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Apexis OS Rust Wayland desktop environment (compositor + shell)"
+arch=('x86_64')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+depends=('wayland' 'libxkbcommon' 'mesa' 'systemd' 'fontconfig')
+makedepends=('rust' 'cargo' 'base-devel')
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/../../desktop"
+  cargo build --release
+}
+
+package() {
+  cd "$startdir/../../desktop"
+  install -Dm755 "target/release/apexis-desktop" "$pkgdir/usr/bin/apexis-desktop"
+}

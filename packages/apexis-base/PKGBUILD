@@ -1,0 +1,22 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-base
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Core Apexis OS system configuration"
+arch=('any')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+# PipeWire stack (audio + PulseAudio compat + session manager) and Flatpak.
+# Arch's pipewire/flatpak packages enable their units and ship the Flathub
+# remote (/usr/share/flatpak/remotes.d/flathub.flatpakrepo) themselves.
+depends=('flatpak' 'pipewire' 'pipewire-pulse' 'wireplumber')
+makedepends=()
+source=('os-release' '99-apexis.conf')
+sha256sums=('59e4ba72b495f7e436b94a74c22da6c2ab60abd8b55a4fc8d4e09e2aed948874'
+            'b159f81ba96db4c2574716304504021855440e53e80002ccaa95ecd902143602')
+install='apexis-base.install'
+
+package() {
+  install -Dm644 "$srcdir/os-release" "$pkgdir/usr/share/apexis-base/os-release"
+  install -Dm644 "$srcdir/99-apexis.conf" "$pkgdir/usr/lib/sysctl.d/99-apexis.conf"
+}

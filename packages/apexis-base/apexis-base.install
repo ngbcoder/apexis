@@ -1,0 +1,21 @@
+# /usr/lib/os-release is owned by the `filesystem` package, so Apexis
+# branding cannot ship it directly (file conflict). Install it from
+# /usr/share/apexis-base/os-release via this scriptlet instead, saving
+# the original for restoration on removal.
+post_install() {
+  if [ -f /usr/lib/os-release ] && ! grep -q '^ID=apexis' /usr/lib/os-release && [ ! -f /usr/share/apexis-base/os-release.orig ]; then
+    cp /usr/lib/os-release /usr/share/apexis-base/os-release.orig
+  fi
+  install -Dm644 /usr/share/apexis-base/os-release /usr/lib/os-release
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  if [ -f /usr/share/apexis-base/os-release.orig ]; then
+    install -Dm644 /usr/share/apexis-base/os-release.orig /usr/lib/os-release
+    rm -f /usr/share/apexis-base/os-release.orig
+  fi
+}

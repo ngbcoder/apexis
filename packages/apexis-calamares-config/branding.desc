@@ -1,0 +1,35 @@
+---
+componentName: apexis
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,520px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName: "Apexis OS"
+    shortProductName: Apexis
+    version: rolling
+    shortVersion: rolling
+    versionedName: "Apexis OS (rolling)"
+    shortVersionedName: Apexis
+    bootloaderEntryName: Apexis
+    productUrl: https://github.com/ngbcoder/apexis
+    supportUrl: ""
+    knownIssuesUrl: ""
+    releaseNotesUrl: ""
+    donateUrl: ""
+images:
+    productIcon: "apexis.png"
+    productLogo: "apexis.png"
+    productWelcome: "apexis-welcome.png"
+style:
+   SidebarBackground: "#121417"
+   SidebarText: "#FFFFFF"
+   SidebarTextCurrent: "#121417"
+   SidebarBackgroundCurrent: "#38BDF8"
+slideshow: "show.qml"
+slideshowAPI: 2
+uploadServer:
+    type: "none"

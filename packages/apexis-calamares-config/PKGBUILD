@@ -1,0 +1,41 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-calamares-config
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Apexis OS Calamares installer configuration and branding"
+arch=('any')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+depends=('calamares')
+makedepends=()
+source=('settings.conf' 'mount.conf' 'netinstall.conf' 'packages.conf'
+        'bootloader.conf' 'services-systemd.conf' 'shellprocess.conf'
+        'branding.desc' 'show.qml' 'apexis.png' 'apexis-welcome.png')
+sha256sums=('2d055ff7523aee48373253e0076eabf81ce0231bbcaf5919e88e1e462e9f86ac'
+            'c076f3c2fdb491d8b4c510f6e82ca9cab5e576766a0d8d9516eab04710822c97'
+            '3d51f13a46605f126c4d4561bec999e8782c2e220c98030dfd6c0c170f739dd7'
+            '53c45c079d18835411764889078dd34f2909195316d5f232418ee3f053240397'
+            'f096648c3f4b8448862dcb216648f1f92885d565e6d83a913654dc6eabbf12e2'
+            '943a76431f0636629354fcc24aaf5f0e10573753cf71f87e16af00158633c2b9'
+            '55c4b08e94d07defa583320bae168d3a12e3cc82c1dcc305f53704a22bf16560'
+            'deb75d7483f567d65e4b7131a5aeb68c1148b4776f021769ed2663dcc1808dc1'
+            '78e60237a47bd07c7962992611bc61c4218d1467d7a7a61b3254a7c27d002cc6'
+            'b339647ffbb64261f8f9642379fada037081639133444066dd8506b5fc72c1b1'
+            'c2393968a48ba2789008e240d2515dd20f7cdabfe28c263f9cb111bd6cc1c643')
+
+package() {
+  local _cfgdir="$pkgdir/etc/calamares"
+  local _moddir="$_cfgdir/modules"
+  local _branddir="$_cfgdir/branding/apexis"
+  install -Dm644 "$srcdir/settings.conf" "$_cfgdir/settings.conf"
+  install -Dm644 "$srcdir/mount.conf" "$_moddir/mount.conf"
+  install -Dm644 "$srcdir/netinstall.conf" "$_moddir/netinstall.conf"
+  install -Dm644 "$srcdir/packages.conf" "$_moddir/packages.conf"
+  install -Dm644 "$srcdir/bootloader.conf" "$_moddir/bootloader.conf"
+  install -Dm644 "$srcdir/services-systemd.conf" "$_moddir/services-systemd.conf"
+  install -Dm644 "$srcdir/shellprocess.conf" "$_moddir/shellprocess.conf"
+  install -Dm644 "$srcdir/branding.desc" "$_branddir/branding.desc"
+  install -Dm644 "$srcdir/show.qml" "$_branddir/show.qml"
+  install -Dm644 "$srcdir/apexis.png" "$_branddir/apexis.png"
+  install -Dm644 "$srcdir/apexis-welcome.png" "$_branddir/apexis-welcome.png"
+}

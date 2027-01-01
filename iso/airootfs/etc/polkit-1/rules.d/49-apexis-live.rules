@@ -1,0 +1,8 @@
+// Live ISO only: allow the live session (wheel) to run the installer
+// without password prompts. This file exists only in the ISO airootfs;
+// installed systems get it from neither Calamares nor any Apexis package.
+polkit.addRule(function(action, subject) {
+    if (subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

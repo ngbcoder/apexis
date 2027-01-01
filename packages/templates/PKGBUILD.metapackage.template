@@ -1,0 +1,17 @@
+# Template for metapackages / config-only packages (arch=('any')).
+# Copy to packages/<pkgname>/PKGBUILD and fill in the placeholders.
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-__NAME__
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="__DESCRIPTION__"
+arch=('any')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+depends=()
+makedepends=()
+source=()
+
+package() {
+  :
+}

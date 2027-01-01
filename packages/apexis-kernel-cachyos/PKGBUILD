@@ -1,0 +1,18 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-kernel-cachyos
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Apexis OS CachyOS kernel (prebuilt, via the CachyOS repository)"
+arch=('any')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+# Prebuilt kernel + headers from the CachyOS repository (see
+# packages/README.md). The stock Arch `linux` package can be installed
+# alongside as a fallback; both kernels coexist.
+depends=('linux-cachyos' 'linux-cachyos-headers')
+makedepends=()
+source=()
+
+package() {
+  :
+}

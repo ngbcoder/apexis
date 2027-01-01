@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "112007432+ngbcoder@users.noreply.github.com",
+                "Name": "Nolan Bragan"
+            }
+        ],
+        "Description": "Apexis OS — deep charcoal with ice-cyan accent, based on Breeze",
+        "Id": "org.aapexis.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Apexis",
+        "Website": "https://github.com/ngbcoder/apexis"
+    },
+    "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Logout;Lock;Suspend;Shutdown;Hibernate;",
+    "X-Plasma-APIVersion": "2"
+}

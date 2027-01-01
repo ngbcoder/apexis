@@ -1,0 +1,37 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+_commit=2979730994afc22ad2cdcd12f30a092b3890935c
+pkgname=apexis-connect
+pkgver=27.03.70
+pkgrel=1
+pkgdesc="Apexis OS device bridge (fork of KDE Connect, protocol-compatible)"
+arch=('x86_64')
+url="https://github.com/ngbcoder/apexis-connect"
+license=('GPL-2.0-or-later')
+depends=('dbus' 'glib2' 'glibc' 'kconfig' 'kcoreaddons' 'kcrash' 'kdbusaddons'
+         'kdeclarative' 'kguiaddons' 'ki18n' 'kio' 'kirigami' 'kirigami-addons'
+         'kitemmodels' 'kjobwidgets' 'knotifications' 'kpeople' 'kservice'
+         'kstatusnotifieritem' 'kwindowsystem' 'libei' 'libevdev' 'libfakekey'
+         'libstdc++' 'libx11' 'libxkbcommon' 'libxtst' 'modemmanager-qt'
+         'openssl' 'pulseaudio-qt' 'qqc2-desktop-style' 'qt6-base'
+         'qt6-connectivity' 'qt6-declarative' 'qt6-multimedia' 'solid' 'wayland')
+makedepends=('extra-cmake-modules' 'git' 'kcolorscheme' 'kdoctools'
+             'kiconthemes' 'kpackage' 'kwidgetsaddons' 'qt6-tools'
+             'qt6-wayland' 'wayland-protocols')
+provides=('kdeconnect')
+conflicts=('kdeconnect' 'kdeconnect-no-mdns')
+source=("git+https://github.com/ngbcoder/apexis-connect.git#commit=$_commit")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname"
+  cmake -B build -S . \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  cd "$pkgname"
+  DESTDIR="$pkgdir" cmake --install build
+}

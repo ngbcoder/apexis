@@ -1,0 +1,26 @@
+# Template for packages built from source (arch=('x86_64')).
+# Copy to packages/<pkgname>/PKGBUILD and fill in the placeholders.
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-__NAME__
+pkgver=__VERSION__
+pkgrel=1
+pkgdesc="__DESCRIPTION__"
+arch=('x86_64')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+depends=()
+makedepends=()
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  :
+}
+
+check() {
+  :
+}
+
+package() {
+  :
+}

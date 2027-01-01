@@ -1,0 +1,36 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-desktop-custom
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Apexis OS custom desktop (Plasma-based, Apexis look-and-feel)"
+arch=('any')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+# Plasma is a package group, not a metapackage, so the core stack is
+# enumerated archinstall-style. The full upstream group (`pacman -S plasma`)
+# remains available on top.
+depends=('aurorae' 'breeze' 'breeze-cursors' 'breeze-gtk' 'discover' 'dolphin'
+         'drkonqi' 'kde-gtk-config' 'kdecoration' 'kglobalacceld' 'konsole'
+         'kscreen' 'kscreenlocker' 'kwin' 'libplasma' 'milou'
+         'plasma-activities' 'plasma-desktop' 'plasma-integration' 'plasma-nm'
+         'plasma-pa' 'plasma-systemmonitor' 'plasma-workspace'
+         'plasma-workspace-wallpapers' 'polkit-kde-agent' 'powerdevil' 'sddm'
+         'sddm-kcm' 'spectacle' 'systemsettings' 'xdg-desktop-portal-kde')
+conflicts=('apexis-desktop-plasma')
+makedepends=()
+source=('metadata.json' 'laf-defaults' 'Apexis.colors'
+        'kdedefaults-kdeglobals' 'kdedefaults-kglobalshortcutsrc')
+sha256sums=('9aaa04117fcb579e2eabb91422e9e843490199f8b0a115eb85f81e0e9729f6cf'
+            'bc6a90dc013b9fa6903dda5e71319fa211e271b372c46a60ef69c0a3c6c2f05f'
+            '54a796bf5b7208dd986eea72e54dc8495bf4f2dbb098fe5134e7dd8788e55b9d'
+            '3e6802a6cab6d3997ee1fab00f5fe4e1abe2df67b3f6d995b438717cd21224e8'
+            'be6fedc28038f6a35fe18cc4ae1d7d8a58b0e9d5aae3d6038cd4d6892f7efa77')
+
+package() {
+  local laf="$pkgdir/usr/share/plasma/look-and-feel/org.aapexis.desktop"
+  install -Dm644 "$srcdir/metadata.json" "$laf/metadata.json"
+  install -Dm644 "$srcdir/laf-defaults" "$laf/contents/defaults"
+  install -Dm644 "$srcdir/Apexis.colors" "$laf/contents/schemes/Apexis.colors"
+  install -Dm644 "$srcdir/kdedefaults-kdeglobals" "$pkgdir/etc/xdg/kdedefaults/kdeglobals"
+  install -Dm644 "$srcdir/kdedefaults-kglobalshortcutsrc" "$pkgdir/etc/xdg/kdedefaults/kglobalshortcutsrc"
+}

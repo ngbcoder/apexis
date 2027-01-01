@@ -1,0 +1,14 @@
+[Unit]
+Description=Import CachyOS pacman signing key (live ISO)
+After=network-online.target
+Wants=network-online.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pacman-key --add-key /usr/share/apexis/cachyos.gpg
+ExecStart=/usr/bin/pacman-key --lsign-key F3B607488DB35A47
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

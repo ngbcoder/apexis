@@ -1,0 +1,25 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-desktop-plasma
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Apexis OS desktop alternative (KDE Plasma, stock BreezeDark)"
+arch=('any')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+# Plasma is a package group, not a metapackage, so the core stack is
+# enumerated archinstall-style (same core as apexis-desktop-custom).
+depends=('aurorae' 'breeze' 'breeze-cursors' 'breeze-gtk' 'discover' 'dolphin'
+         'drkonqi' 'kde-gtk-config' 'kdecoration' 'kglobalacceld' 'konsole'
+         'kscreen' 'kscreenlocker' 'kwin' 'libplasma' 'milou'
+         'plasma-activities' 'plasma-desktop' 'plasma-integration' 'plasma-nm'
+         'plasma-pa' 'plasma-systemmonitor' 'plasma-workspace'
+         'plasma-workspace-wallpapers' 'polkit-kde-agent' 'powerdevil' 'sddm'
+         'sddm-kcm' 'spectacle' 'systemsettings' 'xdg-desktop-portal-kde')
+conflicts=('apexis-desktop-custom')
+makedepends=()
+source=('kdeglobals')
+sha256sums=('381f2134e16290275e6ed6722884fa6040bd9542ae6643043677ed8ba1ff9b48')
+
+package() {
+  install -Dm644 "$srcdir/kdeglobals" "$pkgdir/etc/xdg/kdedefaults/kdeglobals"
+}

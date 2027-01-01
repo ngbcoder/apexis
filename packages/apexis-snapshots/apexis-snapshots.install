@@ -1,0 +1,14 @@
+# Install the Apexis Snapper `root` config only if none exists yet, so
+# an existing admin-managed config is never overwritten. The Btrfs
+# subvolume layout itself (/, /.snapshots, ...) is created by the
+# installer (Calamares, M6); snap-pac hooks take snapshots of `root`
+# around pacman transactions.
+post_install() {
+  if [ ! -f /etc/snapper/configs/root ]; then
+    install -Dm644 /usr/share/apexis-snapshots/snapper-configs/root /etc/snapper/configs/root
+  fi
+}
+
+post_upgrade() {
+  post_install
+}

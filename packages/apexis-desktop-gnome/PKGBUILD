@@ -1,0 +1,23 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-desktop-gnome
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Apexis OS desktop alternative (GNOME, prefer-dark default)"
+arch=('any')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+# GNOME is a package group, not a metapackage, so the core stack is
+# enumerated archinstall-style. The full upstream group (`pacman -S gnome`)
+# remains available on top.
+depends=('epiphany' 'gdm' 'gnome-backgrounds' 'gnome-console'
+         'gnome-control-center' 'gnome-keyring' 'gnome-menus' 'gnome-session'
+         'gnome-settings-daemon' 'gnome-shell' 'gnome-software'
+         'gnome-system-monitor' 'gnome-text-editor' 'gvfs' 'loupe' 'nautilus'
+         'papers' 'xdg-desktop-portal-gnome')
+makedepends=()
+source=('99-apexis.gschema.override')
+sha256sums=('6881c8d07e25b73535f1abd54a36ea743000951e21bf29afc597d8f5b9e87c52')
+
+package() {
+  install -Dm644 "$srcdir/99-apexis.gschema.override" "$pkgdir/usr/share/glib-2.0/schemas/99-apexis.gschema.override"
+}

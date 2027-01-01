@@ -1,0 +1,4 @@
+[kwin]
+Window Fullscreen=Meta+F,Meta+F,Make Window Fullscreen
+Window Grow Horizontal=Meta+Ctrl+Right,Meta+Ctrl+Right,Expand Window Horizontally
+Window Grow Vertical=Meta+Ctrl+Up,Meta+Ctrl+Up,Expand Window Vertically

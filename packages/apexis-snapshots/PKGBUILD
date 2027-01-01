@@ -1,0 +1,17 @@
+# Maintainer: Nolan Bragan <112007432+ngbcoder@users.noreply.github.com>
+pkgname=apexis-snapshots
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Apexis OS Btrfs snapshot stack (Snapper, snap-pac, btrfs-assistant)"
+arch=('any')
+url="https://github.com/ngbcoder/apexis"
+license=('GPL-2.0-or-later')
+depends=('btrfs-assistant' 'snap-pac' 'snapper')
+makedepends=()
+source=('snapper-config-root')
+sha256sums=('36e573d6965ad3fe74e81507a962c31ed0b6414d4eec990025903ca897d8bee2')
+install='apexis-snapshots.install'
+
+package() {
+  install -Dm644 "$srcdir/snapper-config-root" "$pkgdir/usr/share/apexis-snapshots/snapper-configs/root"
+}

@@ -1,0 +1,32 @@
+# Apexis OS live system: installer environment + live Plasma session.
+# Installed-system base packages are chosen by Calamares (see
+# apexis-calamares-config packages.conf/netinstall.conf), not here.
+base
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+mkinitcpio-nfs-utils
+archiso
+parted
+gptfdisk
+dosfstools
+nbd
+arch-install-scripts
+archinstall
+calamares
+apexis-calamares-config
+apexis-base
+apexis-snapshots
+apexis-desktop-custom
+sddm
+networkmanager
+network-manager-applet
+sudo
+efibootmgr
+syslinux
+memtest86+
+git
+nano
+vim
+openssh
