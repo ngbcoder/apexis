@@ -22,7 +22,7 @@ command -v mkarchiso >/dev/null || {
   exit 1
 }
 
-PKGS=(apexis-base apexis-snapshots apexis-desktop-custom apexis-desktop-gnome
+PKGS=(apexis-base apexis-snapshots apexis-desktop-custom apexis-desktop-cosmic apexis-desktop-gnome
       apexis-desktop-plasma apexis-connect calamares apexis-calamares-config
       apexis-kernel-cachyos)
 

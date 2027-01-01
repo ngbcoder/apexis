@@ -19,6 +19,7 @@ apexis-calamares-config
 apexis-base
 apexis-snapshots
 apexis-desktop-custom
+apexis-desktop-cosmic
 sddm
 networkmanager
 network-manager-applet
