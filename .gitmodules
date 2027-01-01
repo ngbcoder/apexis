@@ -1,0 +1,3 @@
+[submodule "desktop/cosmic"]
+	path = desktop/cosmic
+	url = https://github.com/pop-os/cosmic-epoch.git
