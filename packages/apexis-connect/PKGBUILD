@@ -19,11 +19,11 @@ makedepends=('extra-cmake-modules' 'git' 'kcolorscheme' 'kdoctools'
              'qt6-wayland' 'wayland-protocols')
 provides=('kdeconnect')
 conflicts=('kdeconnect' 'kdeconnect-no-mdns')
-source=("git+https://github.com/ngbcoder/apexis-connect.git#commit=$_commit")
+source=("$startdir/../../apexis-connect")
 sha256sums=('SKIP')
 
 build() {
-  cd "$pkgname"
+  cd "$srcdir"
   cmake -B build -S . \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_BUILD_TYPE=Release \
@@ -32,6 +32,6 @@ build() {
 }
 
 package() {
-  cd "$pkgname"
+  cd "$srcdir"
   DESTDIR="$pkgdir" cmake --install build
 }
