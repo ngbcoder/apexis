@@ -1,7 +1,7 @@
 use smithay::backend::winit;
 
 fn main() {
-    let (backend, mut event_loop) = winit::init::<smithay::backend::renderer::gles::GlesRenderer>()
+    let (mut backend, mut event_loop) = winit::init::<smithay::backend::renderer::gles::GlesRenderer>()
         .expect("winit backend");
     let mut size = (0, 0);
     let mut running = true;
@@ -18,7 +18,11 @@ fn main() {
                     println!("close requested");
                     running = false;
                 }
-                WinitEvent::Redraw => println!("redraw {}x{}", size.0, size.1),
+                WinitEvent::Redraw => {
+                    let _ = backend.bind();
+                    let _ = backend.submit(None);
+                    println!("redraw {}x{}", size.0, size.1);
+                }
                 other => println!("event: {:?}", other),
             }
         }) {
@@ -26,5 +30,4 @@ fn main() {
         }
     }
     println!("apexis-compositor 0.1.0 exiting");
-    let _ = backend;
 }
